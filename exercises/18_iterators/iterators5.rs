@@ -28,6 +28,13 @@ fn count_for(map: &HashMap<String, Progress>, value: Progress) -> usize {
 fn count_iterator(map: &HashMap<String, Progress>, value: Progress) -> usize {
     // `map` is a hash map with `String` keys and `Progress` values.
     // map = { "variables1": Complete, "from_str": None, … }
+    let mut count = 0;
+    for (_, val) in map.iter() {
+        if *val == value {
+            count += 1
+        }
+    }
+    count
 }
 
 fn count_collection_for(collection: &[HashMap<String, Progress>], value: Progress) -> usize {
@@ -48,6 +55,11 @@ fn count_collection_iterator(collection: &[HashMap<String, Progress>], value: Pr
     // `collection` is a slice of hash maps.
     // collection = [{ "variables1": Complete, "from_str": None, … },
     //               { "variables2": Complete, … }, … ]
+    collection
+        .iter() // 遍历切片里所有HashMap
+        .flat_map(|map| map.values()) // 摊平所有HashMap的value迭代器
+        .filter(|val| **val == value) // 过滤出等于目标value的元素
+        .count() // 统计匹配元素总数
 }
 
 fn main() {
